@@ -5,7 +5,7 @@ function App() {
   const [problems, setProblems] = useState([]);
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/problems')
+    fetch('http://localhost:5001/api/problems')
       .then(res => res.json())
       .then(data => setProblems(data));
   }, []);

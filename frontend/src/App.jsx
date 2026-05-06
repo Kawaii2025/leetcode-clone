@@ -1,13 +1,38 @@
 import { useState, useEffect } from 'react';
 import './App.css';
 
+const MOCK_PROBLEMS = [
+  {
+    id: 1,
+    title: 'Two Sum',
+    difficulty: 'Easy',
+    description: 'Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.',
+    tags: ['Array', 'Hash Table']
+  },
+  {
+    id: 2,
+    title: 'Add Two Numbers',
+    difficulty: 'Medium',
+    description: 'You are given two non-empty linked lists representing two non-negative integers.',
+    tags: ['Linked List', 'Math', 'Recursion']
+  },
+  {
+    id: 3,
+    title: 'Longest Substring Without Repeating Characters',
+    difficulty: 'Medium',
+    description: 'Given a string s, find the length of the longest substring without repeating characters.',
+    tags: ['Hash Table', 'String', 'Sliding Window']
+  }
+];
+
 function App() {
   const [problems, setProblems] = useState([]);
 
   useEffect(() => {
     fetch('http://localhost:5001/api/problems')
       .then(res => res.json())
-      .then(data => setProblems(data));
+      .then(data => setProblems(data))
+      .catch(() => setProblems(MOCK_PROBLEMS));
   }, []);
 
   return (
